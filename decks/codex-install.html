@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>昨晚，你让 AI 帮你写了第一行代码</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+  <style>
+    :root { --accent: #1f4e79; --warm: #f4b400; --danger: #d93025; }
+    body, .reveal { font-family: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, sans-serif; }
+    .reveal h1 { font-size: 2.4em; font-weight: 600; color: #222; }
+    .reveal h2 { font-size: 1.6em; font-weight: 600; color: var(--accent); margin-bottom: 0.6em; }
+    .reveal section { text-align: left; }
+    .reveal section.cover { text-align: center; }
+    .reveal .analogy { background: #fffbe5; padding: 22px 30px; border-left: 6px solid var(--warm); border-radius: 6px; }
+    .reveal .pitfall { background: #ffeded; padding: 22px 30px; border-left: 6px solid var(--danger); border-radius: 6px; }
+    .reveal .key-line { font-size: 1.8em; font-weight: 600; line-height: 1.5; color: var(--accent); }
+    .reveal small.hint { color: #888; font-size: 0.55em; }
+    .reveal pre.mermaid { box-shadow: none; background: transparent; text-align: center; }
+    .reveal pre.mermaid svg { max-width: 100% !important; width: 95% !important; height: auto !important; }
+    .reveal ul, .reveal ol { line-height: 1.7; }
+    .reveal strong { color: var(--accent); }
+    .reveal code { background: #f3f3f3; padding: 2px 8px; border-radius: 4px; color: #c7254e; font-size: 0.95em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <section class="cover">
+    <h1>昨晚，你让 AI 帮你写了第一行代码</h1>
+    <p>—— 把那个混乱的晚上拆开看看</p>
+    <small class="hint">↓ / Space / 方向键翻页</small>
+  </section>
+
+  <section>
+    <h2>这一晚你其实只做了三件事</h2>
+    <pre class="mermaid">
+flowchart LR
+    A[装 Node.js] --> B[装 Codex]
+    B --> C[让 Codex 写网页]
+    C --> D["hello-ztx.html<br/>(你的第一个网页)"]
+    </pre>
+    <p style="margin-top:0.8em;color:#777;">看着乱，其实就是三步。<strong>拆开就不可怕了。</strong></p>
+  </section>
+
+  <section>
+    <h2>第一件事：Node.js 是什么</h2>
+    <div class="analogy">
+      <p style="font-size:1.2em;"><strong>Node.js ≈ 把 JavaScript 从浏览器里"放出来"的房子</strong></p>
+      <ul>
+        <li>JavaScript 本来<strong>只能在网页里跑</strong>（住在浏览器里）</li>
+        <li>Node.js 给它盖了一座房子，让它能在你电脑上跑</li>
+        <li>跑出来之后，它就能干普通程序的活了</li>
+      </ul>
+    </div>
+    <p style="margin-top:1em;color:#777;">你装它<strong>不是为了写 JavaScript</strong>——是因为 Codex 这把工具就是 Node 做的，没它启动不了。</p>
+  </section>
+
+  <section>
+    <h2>所以：为什么要先装 Node？</h2>
+    <div class="analogy" style="padding:16px 26px;">
+      <p style="margin:0;"><strong>Node ≈ 一个工具房，里面自带一把万能工具叫 <code>npm</code></strong>。Codex 要靠 <code>npm</code> 这把"安装工"才能装上。<strong>没 Node = 没 npm = 装不了 Codex。</strong></p>
+    </div>
+    <pre class="mermaid" style="margin-top:0.6em;">
+flowchart LR
+    A[装 Node] -->|附赠| B[npm]
+    B -->|装| C[Codex]
+    </pre>
+    <p style="margin-top:0.2em;color:#777;font-size:0.85em;">以后看到"用 npm 装 xxx"——前提都是机器上有 Node。</p>
+  </section>
+
+  <section>
+    <h2>第二件事：那个黑色窗口（cmd）</h2>
+    <div class="analogy">
+      <p style="font-size:1.2em;"><strong>cmd ≈ 跟电脑说话的"对讲机"</strong></p>
+      <ul>
+        <li>平时点鼠标 = 拿<strong>遥控器</strong>（看得见按钮）</li>
+        <li>cmd 输入命令 = 拿<strong>对讲机</strong>喊一句话</li>
+        <li>同一件事，两种方式</li>
+      </ul>
+    </div>
+    <p style="margin-top:1em;color:#777;">开发者 90% 的时间都在<strong>对讲机</strong>里。它不是"高级"，只是<strong>更直接</strong>。</p>
+  </section>
+
+  <section>
+    <h2>别把这三个动作搞混</h2>
+    <pre class="mermaid">
+flowchart LR
+    A["下载<br/>(从网上搬回家)"] --> B["安装<br/>(拆箱摆好,只做一次)"]
+    B --> C["运行<br/>(每次用都要这步)"]
+    C -.->|关窗口| C
+    </pre>
+    <div class="pitfall" style="margin-top:1em;">
+      <p><strong>你问过：</strong>"关掉他会不会继续下载？"</p>
+      <p><strong>答：</strong>装完了关窗口完全没事。但<strong>正在运行</strong>的程序（比如 Codex）关窗口就停了。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>黑窗口里这两件事别紧张</h2>
+    <div class="pitfall">
+      <p style="margin:0 0 0.5em 0;"><strong>"杠一直在转"</strong> = 正在干活的<strong>加载圈</strong>。让它转就行，不是卡死。</p>
+      <p style="margin:0;"><strong>"不支持的版本 / 异常"</strong> = <strong>Warning（警告）</strong>，不是失败。能继续就继续。</p>
+    </div>
+    <p style="margin-top:1.2em;color:#777;">真正要停下来的只有<strong>红色 Error</strong>。Warning 八成可以忽略。</p>
+  </section>
+
+  <section>
+    <h2>顺手认识一条万能安装命令</h2>
+    <p style="text-align:center;font-size:1.4em;margin:0.3em 0;"><code>npm install -g &lt;包名&gt;</code></p>
+    <div class="analogy" style="padding:14px 26px;">
+      <ul style="margin:0;line-height:1.8;">
+        <li><code>npm</code> — <strong>谁</strong>来干活（安装工）</li>
+        <li><code>install</code> — <strong>干什么</strong>（装东西）</li>
+        <li><code>-g</code> — <strong>装到哪</strong>（global，全机器能用）</li>
+        <li><code>&lt;包名&gt;</code> — <strong>装啥</strong>（如 <code>@openai/codex</code>）</li>
+      </ul>
+    </div>
+    <p style="margin-top:0.4em;color:#777;font-size:0.85em;">下次看到 <code>npm install -g 某某</code>，你已经能读懂了。</p>
+  </section>
+
+  <section>
+    <h2>第三件事：Codex 是个啥</h2>
+    <div class="analogy">
+      <p style="font-size:1.2em;"><strong>Codex ≈ 你雇的"AI 工头"</strong></p>
+      <ul>
+        <li>你说："黑底白字，中间写 Hello ZTX"</li>
+        <li>它去：<strong>写代码、建文件、保存</strong></li>
+        <li>你看：双击文件看效果</li>
+        <li>不满意：再说"字大一点 / 加个按钮"</li>
+      </ul>
+    </div>
+    <p style="margin-top:0.8em;color:#777;">文件默认放在 <code>C:\Users\PC</code>——电脑给你留的"家"。</p>
+  </section>
+
+  <section>
+    <h2>下次干活前，给它一个"工作间"</h2>
+    <div class="analogy" style="padding:14px 26px;">
+      <p style="margin:0;"><strong>每个文件夹 ≈ 一个工作间</strong>。学画画在画室、做饭在厨房——不会都堆在门口。<strong>新活 = 新文件夹</strong>，再 <code>cd</code> 进去启动 codex。</p>
+    </div>
+    <pre class="mermaid" style="margin-top:0.4em;">
+flowchart LR
+    A["mkdir 新文件夹"] --> B["cd 走进去"] --> C["codex 开干"]
+    </pre>
+    <div class="pitfall" style="padding:10px 22px;margin-top:0.2em;">
+      <p style="margin:0;font-size:0.85em;">不分工作间 → AI 把上次和这次的活混着看，越聊越糊。给它<strong>一张干净桌子</strong>。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>你昨晚真正解锁的技能</h2>
+    <p style="text-align:center;font-size:1.2em;margin-bottom:0.5em;"><strong>AI agent 工作流</strong></p>
+    <pre class="mermaid">
+flowchart LR
+    A[你提需求] --> B[AI 生成]
+    B --> C[你看效果]
+    C -->|不满意| A
+    C -->|满意| D[搞定]
+    </pre>
+    <div class="analogy" style="margin-top:0.6em;">
+      <p style="margin:0;"><strong>像装修房子</strong>——你是甲方，AI 是工人。你不用会砌墙，只用说"墙黑、字白"，再说"字大点"。</p>
+    </div>
+  </section>
+
+  <section class="cover">
+    <p class="key-line">你已经坐进了<br/>AI 时代的驾驶座</p>
+    <p style="margin-top:1.2em;color:#555;">以前：人写代码<br/>现在：人描述，AI 写</p>
+    <small class="hint">下次想做点啥？告诉 Codex 就行。</small>
+  </section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'default',
+    securityLevel: 'loose',
+    themeVariables: { fontSize: '20px', primaryColor: '#fffbe5', primaryBorderColor: '#1f4e79', lineColor: '#1f4e79' },
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+  });
+
+  Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade' });
+
+  const renderMermaid = async () => {
+    const blocks = document.querySelectorAll('pre.mermaid:not([data-processed])');
+    for (const block of blocks) {
+      const code = block.textContent.trim();
+      const id = 'mmd-' + Math.random().toString(36).slice(2);
+      try {
+        const { svg } = await mermaid.render(id, code);
+        block.innerHTML = svg;
+        block.dataset.processed = 'true';
+      } catch (e) { console.error('Mermaid render failed:', e); }
+    }
+  };
+  Reveal.on('ready', renderMermaid);
+  Reveal.on('slidechanged', renderMermaid);
+</script>
+</body>
+</html>

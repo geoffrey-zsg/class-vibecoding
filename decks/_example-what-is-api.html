@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>什么是 API（示例 deck）</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+  <style>
+    :root { --accent: #1f4e79; --warm: #f4b400; --danger: #d93025; }
+    body, .reveal { font-family: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, sans-serif; }
+    .reveal h1 { font-size: 2.4em; font-weight: 600; color: #222; }
+    .reveal h2 { font-size: 1.6em; font-weight: 600; color: var(--accent); margin-bottom: 0.6em; }
+    .reveal section { text-align: left; }
+    .reveal section.cover { text-align: center; }
+    .reveal .analogy { background: #fffbe5; padding: 22px 30px; border-left: 6px solid var(--warm); border-radius: 6px; }
+    .reveal .pitfall { background: #ffeded; padding: 22px 30px; border-left: 6px solid var(--danger); border-radius: 6px; }
+    .reveal .key-line { font-size: 1.8em; font-weight: 600; line-height: 1.5; color: var(--accent); }
+    .reveal small.hint { color: #888; font-size: 0.55em; }
+    .reveal pre.mermaid { box-shadow: none; background: transparent; text-align: center; }
+    .reveal ul, .reveal ol { line-height: 1.7; }
+    .reveal strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <section class="cover">
+    <h1>什么是 API</h1>
+    <p>—— 用一顿外卖讲清楚</p>
+    <small class="hint">↓ / Space / 方向键翻页</small>
+  </section>
+
+  <section>
+    <h2>先讲个场景</h2>
+    <p>你打开美团，点了一份麻辣烫。</p>
+    <p>从你点单到外卖到家，中间发生了什么？</p>
+    <p style="margin-top:1.4em;color:#777;">你不用进后厨，也不用懂火候——但东西就来了。</p>
+  </section>
+
+  <section>
+    <h2>用一个生活类比</h2>
+    <div class="analogy">
+      <p style="font-size:1.3em;"><strong>API ≈ 餐厅里的服务员</strong></p>
+      <ul>
+        <li>你（用户）跟<strong>服务员</strong>说："要一份麻辣烫"</li>
+        <li>服务员把订单递给<strong>后厨</strong></li>
+        <li>后厨做好菜，让服务员端给你</li>
+      </ul>
+    </div>
+    <p style="margin-top: 1em;">你不需要懂厨房怎么运作——只跟<strong>服务员</strong>说话就行。</p>
+  </section>
+
+  <section>
+    <h2>映射到软件世界</h2>
+    <pre class="mermaid">
+sequenceDiagram
+    participant 用户
+    participant 前端 as App/网页
+    participant API as API（服务员）
+    participant 后端 as 后端（后厨）
+    用户->>前端: 点击"下单"
+    前端->>API: 发请求
+    API->>后端: 转交订单
+    后端-->>API: 做好的"菜"
+    API-->>前端: 返回数据
+    前端-->>用户: 显示"下单成功"
+    </pre>
+  </section>
+
+  <section>
+    <h2>记住三件事</h2>
+    <ol>
+      <li><strong>API 是"窗口"，不是数据本身</strong>——服务员不是菜，他只负责传话</li>
+      <li><strong>有约定格式</strong>——怎么点单、怎么端菜，都有套路（这就是"接口"）</li>
+      <li><strong>双向</strong>——客人说话（请求）和服务员上菜（响应）都是 API 的工作</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>常见误区</h2>
+    <div class="pitfall">
+      <p><strong>误区</strong>："我调用了 API 就是访问了数据库"</p>
+      <p><strong>真相</strong>：API 不是数据库，更不是后厨。它是中间传话的人。</p>
+      <p>就算后厨食材换了、火候改了——只要服务员的"服务方式"不变，客人体验一样。</p>
+    </div>
+  </section>
+
+  <section class="cover">
+    <p class="key-line">API 是软件世界里的<br>"服务员"</p>
+    <small class="hint">下次用 ChatGPT API 时想想这个画面</small>
+  </section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+
+  Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade' });
+
+  const renderMermaid = async () => {
+    const blocks = document.querySelectorAll('pre.mermaid:not([data-processed])');
+    for (const block of blocks) {
+      const code = block.textContent.trim();
+      const id = 'mmd-' + Math.random().toString(36).slice(2);
+      try {
+        const { svg } = await mermaid.render(id, code);
+        block.innerHTML = svg;
+        block.dataset.processed = 'true';
+      } catch (e) { console.error('Mermaid render failed:', e); }
+    }
+  };
+  Reveal.on('ready', renderMermaid);
+  Reveal.on('slidechanged', renderMermaid);
+</script>
+</body>
+</html>

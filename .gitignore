@@ -1,0 +1,39 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node / npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs
+*.log
+
+# Remotion (clips/)
+out/
+.remotion/
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Claude Code 本地配置（按用户范围而非项目范围）
+.claude/settings.local.json
+
+# gstack 本地状态
+.gstack/
+
+# 临时 / 缓存
+tmp/
+.cache/

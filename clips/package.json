@@ -1,0 +1,23 @@
+{
+  "name": "class-vibecoding-clips",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion 概念动画短片——插入到 ZTX 真人录制视频里的视觉辅助（10-30 秒）",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "render:api-call": "remotion render ApiCall out/api-call.mp4",
+    "render:context-window": "remotion render ContextWindow out/context-window.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.4.0"
+  }
+}

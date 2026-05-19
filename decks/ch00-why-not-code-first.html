@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AI 时代，你为什么不再需要"先学编程"</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+  <style>
+    :root { --accent: #1f4e79; --warm: #f4b400; --danger: #d93025; }
+    body, .reveal { font-family: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, sans-serif; }
+    .reveal h1 { font-size: 2.2em; font-weight: 600; color: #222; }
+    .reveal h2 { font-size: 1.5em; font-weight: 600; color: var(--accent); margin-bottom: 0.6em; }
+    .reveal section { text-align: left; }
+    .reveal section.cover { text-align: center; }
+    .reveal .analogy { background: #fffbe5; padding: 18px 28px; border-left: 6px solid var(--warm); border-radius: 6px; }
+    .reveal .pitfall { background: #ffeded; padding: 18px 28px; border-left: 6px solid var(--danger); border-radius: 6px; }
+    .reveal .key-line { font-size: 1.6em; font-weight: 600; line-height: 1.5; color: var(--accent); }
+    .reveal .quote { font-size: 1.15em; font-style: italic; color: #555; border-left: 4px solid #ccc; padding: 8px 22px; margin: 0.5em 0; }
+    .reveal small.hint { color: #888; font-size: 0.55em; }
+    .reveal pre.mermaid { box-shadow: none; background: transparent; text-align: center; }
+    .reveal pre.mermaid svg { max-width: 100% !important; width: 95% !important; height: auto !important; }
+    .reveal ul, .reveal ol { line-height: 1.7; }
+    .reveal strong { color: var(--accent); }
+    .reveal code { background: #f3f3f3; padding: 2px 8px; border-radius: 4px; color: #c7254e; font-size: 0.95em; }
+    .reveal table { font-size: 0.85em; margin: 0.3em 0; }
+    .reveal table th { background: #f0f4f8; color: var(--accent); font-weight: 600; }
+    .reveal table td, .reveal table th { padding: 8px 14px; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <section class="cover">
+    <h1>AI 时代，你为什么<br/>不再需要"先学编程"</h1>
+    <p style="margin-top:1em;color:#555;">—— 引子 · 一条新路开始的地方</p>
+    <small class="hint">↓ / Space / 方向键翻页</small>
+  </section>
+
+  <section>
+    <h2>先看一个画面</h2>
+    <p style="margin:0.3em 0;">1920 年代的中国，<strong>会开车</strong>是件了不起的事。司机要懂：</p>
+    <ul style="margin:0.3em 0;">
+      <li>发动机原理</li>
+      <li>怎么调化油器</li>
+      <li>怎么手摇启动</li>
+      <li>坏了自己拿扳手修</li>
+    </ul>
+    <p style="margin:0.7em 0 0.3em 0;">现在呢？花两个月学操作就能拿驾照。</p>
+    <p style="margin:0.3em 0;"><strong>会开车不再是技能——是常识。</strong></p>
+    <p style="margin-top:0.6em;color:#777;">发动机原理还在，但 99% 的人不用懂它。它变成了"基础设施"。</p>
+  </section>
+
+  <section>
+    <h2>你心里那个问题</h2>
+    <p class="quote">"都说 AI 能写代码了，那我要不要先学一下 Python？要不要补一下数学？要不要看《算法导论》？"</p>
+    <p style="text-align:center;margin:0.8em 0;"><span class="key-line">不需要。</span></p>
+    <p style="margin-top:0.6em;color:#555;">但这条路有它自己的功课——<strong>重要的东西，反而变了</strong>。</p>
+  </section>
+
+  <section>
+    <h2>两条路的本质差别</h2>
+    <table>
+      <thead>
+        <tr><th>时代</th><th>第 1 步</th><th>第 2 步</th><th>第 3 步</th><th>第 4 步</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>传统编程</strong></td>
+          <td>学语法</td>
+          <td>学算法</td>
+          <td>学框架</td>
+          <td>做出小东西</td>
+        </tr>
+        <tr>
+          <td><strong>AI 时代</strong></td>
+          <td>提需求</td>
+          <td>AI 生成</td>
+          <td>看效果</td>
+          <td>满意 / 改</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.6em;color:#555;font-size:0.9em;">看出来了吗？AI 时代<strong>根本没有"先学语法"这一步</strong>。这不是抄近道，这是<strong>一条完全不同的路</strong>。</p>
+  </section>
+
+  <section>
+    <h2>为什么以前必须学语法？</h2>
+    <p style="margin:0.3em 0;color:#555;">因为<strong>电脑听不懂人话，只听得懂代码</strong>。所以人必须当"翻译官"——把想法翻译成代码。</p>
+    <pre class="mermaid" style="margin:0.4em 0;">
+flowchart LR
+    A[你脑里的想法] -->|你自己翻译| B[变成代码]
+    B --> C[电脑执行]
+    </pre>
+    <p style="margin:0.4em 0;color:#555;">AI 时代多了一个角色——<strong>AI 替你当翻译官</strong>：</p>
+    <pre class="mermaid" style="margin:0.4em 0;">
+flowchart LR
+    A[你脑里的想法] -->|你描述| B[AI 翻译]
+    B -->|生成代码| C[电脑执行]
+    </pre>
+  </section>
+
+  <section>
+    <h2>但"难的事"换了</h2>
+    <table style="font-size:0.78em;">
+      <thead>
+        <tr><th>以前难的事</th><th>AI 时代难的事</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>for 和 while 循环啥区别？</td><td>我到底想做什么？</td></tr>
+        <tr><td>这个 bug 怎么修？</td><td>产品哪里不对劲，说不上但感觉怪</td></tr>
+        <tr><td>排序算法怎么写？</td><td>AI 给了 5 个方案，哪个好？</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.4em;color:var(--accent);font-weight:600;">工具性难题被 AI 包了。判断性难题留给了你。</p>
+    <p style="margin-top:0.2em;color:#777;font-size:0.78em;">会写代码的人多得是。<strong>能说清楚"我到底要什么"的人，永远是少数</strong>。</p>
+  </section>
+
+  <section>
+    <h2>这一章三句话</h2>
+    <ol style="line-height:2;">
+      <li><strong>"会写代码"正在变成"会开车"</strong> —— 一种基础设施，不再是门槛</li>
+      <li><strong>AI 写不出你脑子里没有的东西</strong> —— 它能翻译，但要翻译的内容得是你的</li>
+      <li><strong>零基础不是劣势</strong> —— 你没有"非要这样写"的惯性，反而更容易上新路</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>一个常见误区</h2>
+    <div class="pitfall">
+      <p style="margin:0 0 0.4em 0;"><strong>误区</strong>："AI 既然能写代码，那我啥都不用懂了，对吧？"</p>
+      <p style="margin:0;"><strong>真相</strong>：你不用懂"语法"，但你<strong>必须懂"你想做什么"</strong>。</p>
+    </div>
+    <div class="analogy" style="margin-top:0.6em;">
+      <p style="margin:0;">就像你请了厨师——你当然不用学切菜，但你得知道<strong>今晚想吃啥</strong>。说不清楚，再好的厨师也没用。</p>
+    </div>
+  </section>
+
+  <section class="cover">
+    <p class="key-line">你不是在走捷径——<br/>你是在走新路。</p>
+    <p style="margin-top:1.2em;color:#555;line-height:1.7;">翻译的活 AI 在做。<br/>你的任务变了：<strong>把想法想清楚，把好坏判断准</strong>。</p>
+    <small class="hint">下一章 → 人和 AI 是什么样的协作关系</small>
+  </section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'default',
+    securityLevel: 'loose',
+    themeVariables: { fontSize: '20px', primaryColor: '#fffbe5', primaryBorderColor: '#1f4e79', lineColor: '#1f4e79' },
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+  });
+
+  Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade' });
+
+  const renderMermaid = async () => {
+    const blocks = document.querySelectorAll('pre.mermaid:not([data-processed])');
+    for (const block of blocks) {
+      const code = block.textContent.trim();
+      const id = 'mmd-' + Math.random().toString(36).slice(2);
+      try {
+        const { svg } = await mermaid.render(id, code);
+        block.innerHTML = svg;
+        block.dataset.processed = 'true';
+      } catch (e) { console.error('Mermaid render failed:', e); }
+    }
+  };
+  Reveal.on('ready', renderMermaid);
+  Reveal.on('slidechanged', renderMermaid);
+</script>
+</body>
+</html>

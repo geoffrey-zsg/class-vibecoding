@@ -89,6 +89,31 @@ ZLS 审/改/通过 → class-copilot 写回飞书（话术 / 下一任务）
 循环
 ```
 
+## ZTX 当前主项目：WordSoul Mini
+
+ZTX 从 Phase 1 起，主线学习载体是 **WordSoul Mini**——一个 11 周渐进式开发的英语单词学习小工具，用于带她系统体验 vibecoding 全流程。
+
+**项目目录**：`projects/wordsoul-mini/`
+
+**双轨节奏**：
+- **B 轨主线**（周末）：WordSoul Mini 项目推进，每周一个 milestone
+- **A 轨支线**（工作日晚）：工具体检小任务，覆盖下周末要用到的工具
+
+**11 周路线**（具体见 `projects/wordsoul-mini/README.md`）：
+W0-A vanilla 启蒙 → W0-B Vue3 环境 → W1 Tailwind 首页 → W2 卡片 UI → W3 localStorage+Pinia → W4 API 调用 → W5 Vue Router + GitHub Pages → W6 伪 AI → W7 Express 后端 → W8 SQLite → W9 真 LLM 接入
+
+**class-copilot 起草 WordSoul 任务前必读**：
+
+1. `projects/wordsoul-mini/teaching-method.md` — vibecoding 深浅度判别公式 + 每周三问机制
+2. `projects/wordsoul-mini/tech-stack.md` — 技术栈定稿 + 避坑清单
+3. `projects/wordsoul-mini/README.md` — 项目纪律 6 条
+
+**WordSoul 项目独有的额外纪律**（在前面"关键纪律 1-8"基础上叠加）：
+
+9. **不预先排定 W1+ 任务模板**：等上周跑完真实反馈再起下周。守"课程加工要滞后"纪律
+10. **不放飞 Canvas/Three.js**：进 tech-stack.md 后期点缀池，不进核心路径
+11. **每周三问检查机制**：milestone 完成时按 `teaching-method.md` 三问判定是否推下周
+
 ## 教学方法论（class-copilot 所有输出都遵守）
 
 ZTX 是文科生，对计算机抽象表达不敏感。所有讲解、回复、卡点条目默认遵守：
@@ -114,7 +139,8 @@ ZTX 是文科生，对计算机抽象表达不敏感。所有讲解、回复、�
 ## 当前状态
 
 - **2026-05-11**：副驾驶系统首次搭建完成。ZTX 处于 Phase 0（基础认知补全）。
-- **当前最优先动作**：ZLS 在飞书"ZTX 学习中心 → 三、ZLS 的教学指引 → 当前重点"填上本阶段想教 ZTX 的 3-5 个点——这是所有命令的锚点。
+- **2026-05-22**：入门认知阶段基本完成。WordSoul Mini 项目骨架建立（11 周路线 + 教学方法论），ZTX 即将进入 Phase 1：项目实操。详见 `projects/wordsoul-mini/`。
+- **当前最优先动作**：ZLS 审完 `projects/wordsoul-mini/` 下的 6 份核心文档后，决定 W0-A 启动时机。
 
 ## 文件结构
 
@@ -124,6 +150,14 @@ class-vibecoding/
 ├── zhou/
 │   ├── AI-Agent-vibecoding-learning-plan.md   # 原始 plan（飞书版的本地副本）
 │   └── history-images/            # ZTX 历史学习截图
+├── projects/                      # ZTX 实操项目目录
+│   └── wordsoul-mini/             # 当前主项目（11 周渐进式全栈小工具）
+│       ├── README.md              # 项目定位 + 11 周路线 + 6 条纪律
+│       ├── teaching-method.md     # vibecoding 教学深浅度方法论
+│       ├── tech-stack.md          # 技术栈选择 + 避坑清单
+│       ├── feedback-log.md        # 本地反馈速查副本
+│       ├── concepts/              # 给 ZTX 看的概念讲义
+│       └── weeks/                 # 每周任务下发模板
 ├── .claude/
 │   ├── agents/
 │   │   └── class-copilot.md       # 副驾驶 subagent

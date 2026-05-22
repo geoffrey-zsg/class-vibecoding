@@ -89,30 +89,39 @@ ZLS 审/改/通过 → class-copilot 写回飞书（话术 / 下一任务）
 循环
 ```
 
-## ZTX 当前主项目：WordSoul Mini
+## ZTX 当前主项目：English Notes
 
-ZTX 从 Phase 1 起，主线学习载体是 **WordSoul Mini**——一个 11 周渐进式开发的英语单词学习小工具，用于带她系统体验 vibecoding 全流程。
+ZTX 从 Phase 1 起，主线学习载体是 **English Notes**——一个用 LLM 自动整理潦草英语笔记 + 英语日记的工具。**这是 ZTX 自己冒出的真实需求**（她现在每天用 GPT 在做这件事），按 [ZTX 题目自己拟] 纪律采纳。
 
-**项目目录**：`projects/wordsoul-mini/`
+**项目目录**：`projects/english-notes/`
+
+> **历史脉络**：先前规划过 `projects/wordsoul-mini/`（单词学习小工具）作为主项目，2026-05-22 因 ZTX 拟出更优题切换。WordSoul Mini 暂停存档，待 english-notes 跑通 + ZTX 仍有兴趣时可恢复或归档为练手题模板。
 
 **双轨节奏**：
-- **B 轨主线**（周末）：WordSoul Mini 项目推进，每周一个 milestone
+- **B 轨主线**（周末）：english-notes 项目推进，每周一个 milestone
 - **A 轨支线**（工作日晚）：工具体检小任务，覆盖下周末要用到的工具
 
-**11 周路线**（具体见 `projects/wordsoul-mini/README.md`）：
-W0-A vanilla 启蒙 → W0-B Vue3 环境 → W1 Tailwind 首页 → W2 卡片 UI → W3 localStorage+Pinia → W4 API 调用 → W5 Vue Router + GitHub Pages → W6 伪 AI → W7 Express 后端 → W8 SQLite → W9 真 LLM 接入
+**11 周路线**（具体见 `projects/english-notes/README.md`）：
+W0-A vanilla 启蒙 → W0-B Vue3 环境 → W1 列表 UI + Tailwind → W2 输入框 + mock 整理 → W3 localStorage + Pinia → W4 **真调 LLM API** → W5 Vue Router + 上线 + API key 安全 → W6 Prompt 模板系统 → W7 Express 后端（保护 key）→ W8 SQLite → W9 多模型对比
 
-**class-copilot 起草 WordSoul 任务前必读**：
+**关键差异 vs WordSoul Mini 原路线**：W4 提前真接 LLM API（不再先做"伪 AI"），W6 改为 Prompt 工程深化，W9 改为多模型对比——更贴合"真实生产力工具"定位。
 
-1. `projects/wordsoul-mini/teaching-method.md` — vibecoding 深浅度判别公式 + 每周三问机制
-2. `projects/wordsoul-mini/tech-stack.md` — 技术栈定稿 + 避坑清单
-3. `projects/wordsoul-mini/README.md` — 项目纪律 6 条
+**class-copilot 起草 english-notes 任务前必读**（**注意**：通用方法论已移至共享层）：
 
-**WordSoul 项目独有的额外纪律**（在前面"关键纪律 1-8"基础上叠加）：
+1. `projects/_shared/teaching-method.md` — vibecoding 深浅度判别公式 + 每周三问机制
+2. `projects/english-notes/tech-stack.md` — 技术栈 + **API key 安全策略**（本项目独有）
+3. `projects/english-notes/README.md` — 项目纪律 7 条
+
+**english-notes 项目独有的额外纪律**（在前面"关键纪律 1-8"基础上叠加）：
 
 9. **不预先排定 W1+ 任务模板**：等上周跑完真实反馈再起下周。守"课程加工要滞后"纪律
-10. **不放飞 Canvas/Three.js**：进 tech-stack.md 后期点缀池，不进核心路径
-11. **每周三问检查机制**：milestone 完成时按 `teaching-method.md` 三问判定是否推下周
+10. **API key 严格保护**：W4-W6 前端阶段 key 只放 `.env` 且必须在 `.gitignore`；W7 起搬后端
+11. **每周三问检查机制**：milestone 完成时按 `_shared/teaching-method.md` 三问判定是否推下周
+12. **产品价值优先于完美**：W4-W5 起 ZTX 应**真用这个工具**整理她真实笔记，不好用就改 prompt——产品反馈高于技术细节
+
+## ZTX 长期目标对标
+
+ZTX 大二想参加大创项目（如南大 OpenClaw 应用大赛）。能力对标地图见 `projects/_aspirations/dachuang-capability-map.md` —— **不预先制定 todo**，但作为主项目方向校准的参考。
 
 ## 教学方法论（class-copilot 所有输出都遵守）
 
@@ -139,8 +148,8 @@ ZTX 是文科生，对计算机抽象表达不敏感。所有讲解、回复、�
 ## 当前状态
 
 - **2026-05-11**：副驾驶系统首次搭建完成。ZTX 处于 Phase 0（基础认知补全）。
-- **2026-05-22**：入门认知阶段基本完成。WordSoul Mini 项目骨架建立（11 周路线 + 教学方法论），ZTX 即将进入 Phase 1：项目实操。详见 `projects/wordsoul-mini/`。
-- **当前最优先动作**：ZLS 审完 `projects/wordsoul-mini/` 下的 6 份核心文档后，决定 W0-A 启动时机。
+- **2026-05-22**：入门认知阶段基本完成。WordSoul Mini 项目骨架先建后暂停（ZTX 拟出更优题），切换为 **English Notes** 作为主项目。通用方法论 / 概念讲义提至 `projects/_shared/`。大创能力对标地图存档 `projects/_aspirations/`。
+- **当前最优先动作**：ZLS 审完 `projects/english-notes/` 下的核心文档后，决定 W0-A 启动时机。
 
 ## 文件结构
 
@@ -151,13 +160,21 @@ class-vibecoding/
 │   ├── AI-Agent-vibecoding-learning-plan.md   # 原始 plan（飞书版的本地副本）
 │   └── history-images/            # ZTX 历史学习截图
 ├── projects/                      # ZTX 实操项目目录
-│   └── wordsoul-mini/             # 当前主项目（11 周渐进式全栈小工具）
-│       ├── README.md              # 项目定位 + 11 周路线 + 6 条纪律
-│       ├── teaching-method.md     # vibecoding 教学深浅度方法论
-│       ├── tech-stack.md          # 技术栈选择 + 避坑清单
-│       ├── feedback-log.md        # 本地反馈速查副本
-│       ├── concepts/              # 给 ZTX 看的概念讲义
-│       └── weeks/                 # 每周任务下发模板
+│   ├── _shared/                   # 项目无关的通用层
+│   │   ├── teaching-method.md     # vibecoding 教学深浅度方法论
+│   │   └── concepts/              # 给 ZTX 看的概念讲义（HTML→框架、DevTools）
+│   ├── _aspirations/              # 长期目标对标（大创等）
+│   │   └── dachuang-capability-map.md
+│   ├── english-notes/             # 当前主项目（11 周潦草英语笔记整理工具）
+│   │   ├── README.md
+│   │   ├── tech-stack.md          # 含 API key 安全策略
+│   │   ├── feedback-log.md
+│   │   └── weeks/
+│   └── wordsoul-mini/             # 暂停归档（先前规划，待恢复或归档为练手题模板）
+│       ├── README.md              # 顶部有暂停标记
+│       ├── tech-stack.md
+│       ├── feedback-log.md
+│       └── weeks/
 ├── .claude/
 │   ├── agents/
 │   │   └── class-copilot.md       # 副驾驶 subagent

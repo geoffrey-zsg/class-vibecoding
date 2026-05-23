@@ -1,75 +1,89 @@
-# English Notes — ZTX 当前主项目
+# English Notes
 
 > 一个用 LLM 自动整理潦草英语笔记 + 英语日记的工具。
-> **核心定位**：不是练手题，是 ZTX 真实生产力工具。
+> **核心定位**：不是练手项目，而是一个**真实的生产力工具**——做完之后你应该天天用它。
 
 ---
 
-## 项目背景（这次不是 ZLS 设计的题）
+## 项目背景
 
-ZTX 当前学英语的方式：
-1. 看英语动画片**泛听**（不开字幕），听到耳熟但记不清的表达就**潦草记下来**（拼写可能错）
+学这套路线的人通常正在面临这样的场景：
+
+1. 看英语原版材料（动画 / 影视 / 播客）泛听时，**潦草记下**听到耳熟但记不清的表达（拼写可能错）
 2. 听到不知道意思的，根据语境用**中文标注猜测**
 3. 写**英语日记**，不会的单词用中文代替
-4. 把潦草笔记 / 日记**粘给 GPT**，让 GPT 纠错 + 整理 + 教她从中学什么
-5. **痛点**：GPT 回答很啰嗦、格式不固定、记不住她的偏好
+4. 把潦草笔记 / 日记**粘给 GPT/Claude** 让它纠错 + 整理 + 教你从中学什么
+5. **痛点**：每次回答都很啰嗦、格式不固定、记不住你的偏好
 
-→ **她想做的工具**：自动接管这个流程，给她生成她想要的格式的整理笔记。
+→ **English Notes 把这件事产品化**：固化你想要的整理格式，给 LLM 一个稳定的 prompt，让它按你的偏好整理。
 
-→ **关键差异化 vs GPT**：GPT 没法长期记住她偏好；自己的工具可以把 prompt 永久固化下来，定制成"她专属的整理风格"。
+→ **关键差异化 vs 直接用 GPT**：通用 LLM 助手没法长期记住你的偏好；自己的工具可以把 prompt 永久固化下来，定制成"你专属的整理风格"。
+
+```mermaid
+flowchart LR
+    raw[潦草笔记<br/>+ 英语日记] --> tool[English Notes<br/>你的工具]
+    tool --> llm[LLM API<br/>按你定义的格式整理]
+    llm --> out[结构化笔记<br/>原文 / 纠错 / 含义 / 语气 / 例句]
+```
 
 ---
 
-## 教学目标（保留 [WordSoul Mini] 原版）
+## 教学目标
 
-通过 11 周渐进式开发，让 ZTX 从"完全不会动手"到"能独立用 AI 协同开发一个全栈小项目"。
+通过 10 个阶段渐进式开发，让你从"完全不会动手"到"能独立用 AI 协同开发一个全栈小项目"。
 
 **教学金线**：手写代码 → 数据驱动 → 真 LLM 接入 → Prompt 工程 → 多模型协同
 
-相较 WordSoul Mini 路线的关键改动：
-- **W4 提前真调 LLM API**（不再先做"伪 AI"），因为产品价值就在 LLM
-- **W6 改为 Prompt 模板系统**（不再做伪 AI 模板），更贴合实际产品需求
-- **W7 后端的目的是保护 API key**（不再是抽象的"加新功能"），有真实工程动机
-- **W9 改为多模型对比**（Claude / GPT / DeepSeek），给她真实选型体验
+路线设计的几个关键点：
+
+- **阶段 4 提前真调 LLM API**（不做"伪 AI"过渡），因为这个产品的全部价值就在 LLM 这一刀
+- **阶段 6 引入 Prompt 模板系统**——固化"你的整理风格"，这是工具最值钱的部分
+- **阶段 7 后端有真实工程动机**：保护 API key，而不是抽象的"加新功能"
+- **阶段 9 多模型对比**（Claude / GPT / DeepSeek），让你建立真实的模型选型直觉
 
 ---
 
-## 路线图（11 周版）
+## 路线图（10 阶段）
 
-| 周 | 主题 | milestone | 新增工具 / 概念 |
+| 阶段 | 主题 | milestone | 新增工具 / 概念 |
 |----|------|----------|---------|
-| **W0-A** | 概念启蒙 + vanilla HTML 单页 | 一个 `.html` 文件浏览器双击能打开，展示"潦草输入 vs 整理后"对照 | HTML/CSS/JS 角色分工、库 vs 框架 vs 工具链 |
-| **W0-B** | Vue3 + Vite 环境 + 首页迁移 | `npm run dev` 跑通同一页面 | Node、npm、Vite、组件、Chrome DevTools 基础 |
-| W1 | 笔记列表 UI + Tailwind | 能展示多条笔记的页面 | Tailwind、列表渲染、卡片组件 |
-| W2 | 笔记输入框（粘贴潦草笔记）+ mock 整理 | 粘贴文本能"假装整理"显示 | 表单输入、props/emit、组件通信 |
-| W3 | localStorage + Pinia | 历史笔记保存，关掉浏览器还在 | 状态管理、本地存储、Application 面板 |
-| W4 | **真调 LLM API** 整理笔记 | 真的用 GPT / Claude 整理潦草笔记 | API key 管理、fetch、Network 面板、Prompt 雏形 |
-| W5 | Vue Router + GitHub Pages 上线 | 自己天天用的工具有 URL | 路由、git push、部署、**API key 安全** |
-| W6 | Prompt 模板系统 + 版本管理 | 多种整理风格可切换（Anki 格式 / 场景分类 / 语块清单） | Prompt 工程深化、模板抽象、UI 状态切换 |
-| W7 | Express 后端起步（保护 API key） | 前端不再直接握 API key，通过自己后端调 LLM | Node 后端、REST API、密钥服务端管理 |
-| W8 | SQLite 数据持久化 | 笔记从浏览器搬到后端数据库 | SQL、CRUD、本地 vs 服务端存储 |
-| W9 | 多模型对比 + 优化 | 同一条笔记给不同 LLM 整理，对比效果 | 不同 LLM 对比、prompt tuning、模型选型 |
-
-**剧情系统 / 词汇地图等富功能**（来自前 WordSoul 路线）不在本项目范围内。
+| **0** | 概念启蒙 + 环境搭建 | 静态首页 vanilla 版 + Vue 版 | HTML/CSS/JS、Vue3、Vite、组件、Chrome DevTools 基础 |
+| 1 | 笔记列表 UI + Tailwind | 能展示多条笔记的页面 | Tailwind、列表渲染、卡片组件 |
+| 2 | 笔记输入框 + mock 整理 | 粘贴文本能"假装整理"显示 | 表单输入、props/emit、组件通信 |
+| 3 | localStorage + Pinia | 历史笔记保存，关掉浏览器还在 | 状态管理、本地存储、Application 面板 |
+| 4 | **真调 LLM API** 整理笔记 | 真的用 GPT / Claude 整理你的潦草笔记 | API key 管理、fetch、Network 面板、Prompt 雏形 |
+| 5 | Vue Router + GitHub Pages 上线 | 自己天天用的工具有 URL | 路由、git push、部署、**API key 安全** |
+| 6 | Prompt 模板系统 + 版本管理 | 多种整理风格可切换（Anki 格式 / 场景分类 / 语块清单） | Prompt 工程深化、模板抽象、UI 状态切换 |
+| 7 | Express 后端起步（保护 API key） | 前端不再直接握 API key，通过自己的后端调 LLM | Node 后端、REST API、密钥服务端管理 |
+| 8 | SQLite 数据持久化 | 笔记从浏览器搬到后端数据库 | SQL、CRUD、本地 vs 服务端存储 |
+| 9 | 多模型对比 + 优化 | 同一条笔记给不同 LLM 整理，对比效果 | 多 LLM 对比、prompt tuning、模型选型 |
 
 ---
 
-## 双轨节奏（沿用）
+## 节奏建议
 
-- **B 轨主线**（周末）：english-notes 项目推进，每周一个 milestone
-- **A 轨支线**（工作日晚）：工具体检小任务，覆盖下周末要用到的工具
+按阶段顺序推进，**没有时间硬性约束**——自己掌握节奏。建议双轨：
+
+- **主线**：当前阶段的项目推进（做出 milestone）——这是你应该花最多时间的部分
+- **支线**：下一阶段会用到的新工具 / 概念先单独玩明白——遇到陌生东西不要硬刚，单独验证一下再回主线
+
+支线小任务的例子：
+
+- 阶段 1 前先单独熟悉 Tailwind（在一个最小 HTML 里试几行 class）
+- 阶段 4 前先看一下你打算用的 LLM API 文档、申请好 key
+- 阶段 7 前先单独写一个"3 个接口的 Express demo"
 
 ---
 
-## 核心纪律（class-copilot 和 ZLS 都要守）
+## 核心纪律
 
-1. **不抢拍**：milestone 没过当周三问检查就留一周补，不推下一周（见 [`../_shared/teaching-method.md`](../_shared/teaching-method.md)）
+1. **不抢拍**：当前阶段的自检三问没过就回头补，不推下一阶段（见 [`../_shared/teaching-method.md`](../_shared/teaching-method.md)）
 2. **不教深**：见 [`../_shared/teaching-method.md`](../_shared/teaching-method.md) "vibecoding 深浅度判别公式"
-3. **不预先排定 W1+ 任务模板**：等上周跑完真实反馈再起下周
-4. **API key 严格保护**：W4-W6 前端阶段 key 只放本地 `.env`，**绝对不能 commit 进 git**（专门加 `.gitignore`）。W7 起搬到后端
-5. **每周末三问检查**（见 [`../_shared/teaching-method.md`](../_shared/teaching-method.md)），不过就重做这周
-6. **产品价值优先于完美**：W4-W5 ZTX 应该开始**真用这个工具**整理她的真实笔记。不好用就改 prompt，比追求技术细节更重要
-7. **她拟的题，她负责改方向**：未来她对工具有新想法（"我想要个 XX 功能"），让 class-copilot 评估难度后由 ZLS 拍板
+3. **API key 严格保护**：阶段 4-6 前端阶段 key 只放本地 `.env`，**绝对不能 commit 进 git**（专门加 `.gitignore`）。阶段 7 起搬到后端
+4. **产品价值优先于完美**：阶段 4-5 起你应该**真用这工具**整理自己的真实笔记。不好用就改 prompt——产品反馈优先于追求技术细节
+5. **每个阶段完成时做自检三问**（见对应阶段文档末尾），不过就重做这阶段
+6. **不预先排定后续阶段的任务模板**：等当前阶段跑完真实反馈再起下阶段——经验沉淀要滞后于真实进度
+7. **你的项目你做主**：未来你对工具有新想法（"我想加 XX 功能"），评估一下难度自己决定要不要加，路线只是参考骨架
 
 ---
 
@@ -77,15 +91,9 @@ ZTX 当前学英语的方式：
 
 | 文档 | 用途 |
 |------|------|
+| [0-setup.md](0-setup.md) | 阶段 0 任务清单（含项目全局蓝图） |
 | [tech-stack.md](tech-stack.md) | 技术栈选择 + 引入时序 + 避坑清单 |
-| [`../_shared/teaching-method.md`](../_shared/teaching-method.md) | **共享层**：vibecoding 教学深浅度方法论 + 每周三问 |
-| [`../_shared/concepts/`](../_shared/concepts/) | **共享层**：给 ZTX 看的概念讲义（HTML→框架、DevTools） |
-| [weeks/](weeks/) | 每周任务下发模板 |
-| [feedback-log.md](feedback-log.md) | 本地反馈速查副本（飞书"卡点&素材日志"是主战场） |
+| [`../_shared/teaching-method.md`](../_shared/teaching-method.md) | vibecoding 教学深浅度方法论 + 每阶段自检三问 |
+| [`../_shared/concepts/`](../_shared/concepts/) | 配套概念讲义（HTML→框架、DevTools 入门） |
 
----
-
-## 项目状态
-
-- **2026-05-22**：项目骨架建立（从 WordSoul Mini 切换而来）。下一步：ZLS 审完 README + tech-stack + W0-setup 后决定启动时机。
-- **当前周次**：未启动（等 ZLS 审稿）
+后续阶段的任务文档（`1-list.md`、`2-input.md`……）会在前一阶段完成、收到真实反馈后再起，不预先批量产出。

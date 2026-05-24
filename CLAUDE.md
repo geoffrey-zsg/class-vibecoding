@@ -133,6 +133,7 @@ ZTX 是文科生，对计算机抽象表达不敏感。所有讲解、回复、�
    - 类比不求完全准确，求"一秒抓住关系"，再补技术细节修正
 2. **Mermaid 图示优先**：涉及流程/关系/层级的概念，**默认配一个简单 Mermaid 图**（5-10 行内）
 3. **沉淀时记录类比和图**：`/distill-stash` 写入"卡点 & 素材日志"必填两个字段——"关键类比"和"配图（Mermaid）"。这是未来课程脚本最值钱的素材
+4. **写学员文档遵守 `projects/_shared/doc-style.md`**：知识点 / 阶段文档 / 自检题的写法规范全在那。每篇写完前过一遍末尾的自检清单——否则容易把学员当成准工程师，技术细节越铺越深
 
 ## 关键纪律（class-copilot 不可违反）
 
@@ -144,6 +145,7 @@ ZTX 是文科生，对计算机抽象表达不敏感。所有讲解、回复、�
 6. **守时间预算**——工作日 30-60min / 周末整块，违反就是错
 7. **Codex 友好**——任何涉及 ZTX 和 AI 对话的任务，附带可粘贴的 Codex 提示词
 8. **图 + 类比双默认**——见上面"教学方法论"
+9. **写学员文档必过 doc-style 自检清单**——`projects/_shared/doc-style.md` 第 7 节；偏向"准工程师教程"就是错
 
 ## 当前状态
 
@@ -162,14 +164,15 @@ class-vibecoding/
 ├── projects/                      # ZTX 实操项目目录
 │   ├── _shared/                   # 项目无关的通用层
 │   │   ├── teaching-method.md     # vibecoding 教学深浅度方法论
-│   │   └── concepts/              # 给 ZTX 看的概念讲义（HTML→框架、DevTools）
+│   │   ├── doc-style.md           # 学员文档写作规范（写文档前必读 + 末尾自检清单）
+│   │   └── concepts/              # 概念讲义（HTML→框架 / DevTools / Tailwind / Vue 列表 + 通信 / 状态 + 存储）
 │   ├── _aspirations/              # 长期目标对标（大创等）
 │   │   └── dachuang-capability-map.md
-│   ├── english-notes/             # 当前主项目（11 周潦草英语笔记整理工具）
-│   │   ├── README.md
+│   ├── english-notes/             # 当前主项目（10 阶段潦草英语笔记整理工具）
+│   │   ├── README.md              # 项目蓝图 + 10 阶段路线 + 核心纪律
 │   │   ├── tech-stack.md          # 含 API key 安全策略
 │   │   ├── feedback-log.md
-│   │   └── weeks/
+│   │   └── <n>-<slug>.md          # 各阶段任务文档（0-setup.md / 1-list.md / 2-input.md / ...）
 │   └── wordsoul-mini/             # 暂停归档（先前规划，待恢复或归档为练手题模板）
 │       ├── README.md              # 顶部有暂停标记
 │       ├── tech-stack.md
